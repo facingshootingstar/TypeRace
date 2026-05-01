@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeRace — Typing Speed Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <span class="logo">⌨️ <b>Type<span class="accent">Race</span></b></span>
+            <div class="mode-select">
+                <button class="mode-btn active" data-time="30" onclick="setDuration(30)">30s</button>
+                <button class="mode-btn" data-time="60" onclick="setDuration(60)">60s</button>
+                <button class="mode-btn" data-time="120" onclick="setDuration(120)">120s</button>
+            </div>
+            <button class="btn btn-sm" onclick="resetTest()">↻ Reset</button>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat"><span class="stat-val" id="timer">30</span><span class="stat-lbl">seconds</span></div>
+            <div class="stat"><span class="stat-val" id="wpm">0</span><span class="stat-lbl">WPM</span></div>
+            <div class="stat"><span class="stat-val" id="accuracy">100</span><span class="stat-lbl">% accuracy</span></div>
+            <div class="stat"><span class="stat-val" id="chars-typed">0</span><span class="stat-lbl">characters</span></div>
+        </div>
+
+        <div class="text-display" id="text-display"></div>
+
+        <input type="text" id="type-input" class="type-input" placeholder="Start typing here..." oninput="onType()" autocomplete="off" autofocus>
+
+        <div class="results" id="results" style="display:none">
+            <h2>🏁 Results</h2>
+            <div class="results-grid">
+                <div class="result-card"><div class="result-val" id="final-wpm">0</div><div class="result-lbl">WPM</div></div>
+                <div class="result-card"><div class="result-val" id="final-acc">0%</div><div class="result-lbl">Accuracy</div></div>
+                <div class="result-card"><div class="result-val" id="final-chars">0</div><div class="result-lbl">Characters</div></div>
+                <div class="result-card"><div class="result-val" id="final-errors">0</div><div class="result-lbl">Errors</div></div>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="resetTest()">Try Again</button>
+        </div>
+
+        <div class="history" id="history"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
